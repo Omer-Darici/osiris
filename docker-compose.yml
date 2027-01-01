@@ -21,6 +21,10 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - HOSTNAME=0.0.0.0
+    # The Ops Center's history, rules and case files. Set OPS_TOKEN in .env to use it.
+    volumes:
+      - ops-data:/app/.data
+      - ./plugins:/app/plugins:ro
     extra_hosts:
       - "host.docker.internal:host-gateway"
     restart: unless-stopped
@@ -59,6 +63,7 @@ services:
 
 volumes:
   nginx-cache:
+  ops-data:
 
 networks:
   umami_default:

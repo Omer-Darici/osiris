@@ -1,3 +1,27 @@
+# OSIRIS: Operasyon Merkezi sürümü
+
+[simplifaisoul/osiris](https://github.com/simplifaisoul/osiris) projesinin geliştirilmiş fork'u. Temel platform, harita ve özgün katmanlar orijinal yazarlara aittir (MIT, bkz. [LICENSE](LICENSE)). Bu sürüm geçmiş kaydı, alarmlar, Türkiye kaynakları, analiz ve vaka dosyaları ekler; arayüz Türkçe ve İngilizcedir.
+
+![Operasyon Merkezi: Türkiye çevresinde AFAD depremleri, diri faylar ve katman listesi](docs/screenshots/ops-center.png)
+
+- **Geçmiş:** uçak, gemi ve olay kaydı, zaman çubuğu, rota, iki zamanı karşılaştırma, haber arşivi
+- **Alarmlar:** deprem, bölgeye giriş, acil durum kodu, anahtar kelime, takip listesi; masaüstü, Telegram, Discord, e-posta, MQTT
+- **Türkiye:** AFAD, Kandilli, diri faylar, il bazında hava riski, İstanbul trafiği, İETT, İzmir barajları, BIST ve TL kurları
+- **Analiz:** birlikte görülen olaylar, haber kümeleme, ülke baskı puanı, GPS karıştırma, deniz trafiği, günlük brifing, tahmin karnesi
+- **Araştırma:** alan adı ve SSL izleme, CISA KEV ve CVE takibi, toplu gösterge sorgusu, ilişki grafiği, ABD/AB/BM yaptırımları, EXIF
+- **Çalışma alanı:** vaka dosyaları, PDF rapor, CSV/GeoJSON/KML, kayıtlı görünümler, uydu önce/sonra, Ctrl+K
+
+```bash
+git clone https://github.com/Omer-Darici/osiris.git
+cd osiris && npm install && npm run build && npm run ops
+```
+
+Ayarlar, eklentiler ve bilinen sınırlar: **[docs/OPS-CENTER.md](docs/OPS-CENTER.md)**
+
+---
+
+*Aşağısı orijinal projenin belgesidir.*
+
 <div align="center">
 
 # ⬡ OSIRIS
@@ -5,7 +29,6 @@
 ### Open Source Intelligence & Reconnaissance Integrated System
 
 [![Live Demo](https://img.shields.io/badge/osirisai.live-00E5FF?style=for-the-badge&logo=vercel&logoColor=white)](https://osirislive.app)
-[![Support OSIRIS](https://img.shields.io/badge/Support_Project-Patreon-FF424D?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/posts/159077425)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=for-the-badge&logo=next.js)](https://nextjs.org)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://typescriptlang.org)
 [![MapLibre](https://img.shields.io/badge/MapLibre_GL-GPU_Rendered-396CB2?style=for-the-badge)](https://maplibre.org)

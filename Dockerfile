@@ -22,15 +22,18 @@ ENV UV_THREADPOOL_SIZE=64
 # .cache holds the saved camera catalogue and geocoder snapshot.
 RUN addgroup --system --gid 1001 nodejs && \
     adduser --system --uid 1001 nextjs && \
-    mkdir -p /app/.cache && chown nextjs:nodejs /app/.cache
+    mkdir -p /app/.cache /app/.data && chown nextjs:nodejs /app/.cache /app/.data
 
 COPY --from=builder /app/public ./public
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
 COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder /app/plugins ./plugins
 
 USER nextjs
 EXPOSE 3000
 ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
+# Reachable from the network, so the Ops Center asks for OPS_TOKEN here.
+ENV OPS_REMOTE=1
 
 CMD ["node", "server.js"]

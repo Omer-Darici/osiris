@@ -32,3 +32,6 @@ LICENSE
 npm-debug.log*
 .vscode
 .idea
+
+# Ops Center database
+.data
