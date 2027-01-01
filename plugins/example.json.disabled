@@ -1,0 +1,9 @@
+{
+  "id": "emsc_m4",
+  "label": "EMSC M4+ (örnek eklenti)",
+  "url": "https://www.seismicportal.eu/fdsnws/event/1/query?limit=100&format=json&minmag=4",
+  "color": "#ff4081",
+  "attribution": "EMSC",
+  "refreshMinutes": 10,
+  "fields": { "title": "flynn_region", "id": "unid", "time": "time" }
+}

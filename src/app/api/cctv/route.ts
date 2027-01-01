@@ -734,7 +734,8 @@ const PAGED_REGION_BUDGET_MS = 30_000;
    Magelang asks for each of its ~50. Japan's park cameras have a page each,
    ~35 in all. Taiwan's highway list sometimes stalls, and is asked for up to
    three times, 8s each. Queensland's councils' ~450 pictures are each asked for. */
-const SLOW_REGIONS = new Set(['florida', 'georgia', 'queensland', 'japan-rivers', 'austin', 'missouri', 'madrid', 'seattle', 'semarang', 'croatia', 'chungju', 'ansan', 'yogyakarta', 'busan', 'asan', 'geoje', 'yeosu', 'chile', 'sejong', 'magelang', 'japan-parks', 'taiwan', 'taiwan-rivers', 'surrey', 'queensland-councils']);
+// Texas asks 25 districts, and San Antonio is probed on top of that.
+const SLOW_REGIONS = new Set(['texas', 'florida', 'georgia', 'queensland', 'japan-rivers', 'austin', 'missouri', 'madrid', 'seattle', 'semarang', 'croatia', 'chungju', 'ansan', 'yogyakarta', 'busan', 'asan', 'geoje', 'yeosu', 'chile', 'sejong', 'magelang', 'japan-parks', 'taiwan', 'taiwan-rivers', 'surrey', 'queensland-councils']);
 
 /**
  * Regions are fetched a few at a time, not all forty-eight at once.

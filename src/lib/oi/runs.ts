@@ -180,6 +180,8 @@ export function startRun(input: StartInput, deps: StartDeps = {}): StartResult {
   ).finally(() => {
     clearTimeout(deadline);
     run.finishedAt = Date.now();
+    // The Ops Center keeps finished forecasts, to be scored once the answer is known.
+    (globalThis as { __opsForecast?: (r: Run) => void }).__opsForecast?.(run);
     run.injects = [];
     // Watchers are told by the 'end' event; nothing more will come.
     run.listeners.clear();

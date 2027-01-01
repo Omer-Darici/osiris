@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { fillBalticShips } from '@/ops/server/baltic';
 import WebSocket from 'ws';
 
 /**
@@ -212,7 +213,8 @@ connectAisStream();
 // --- SCM Integration: VesselAPI Hybrid Fallback (Satellite AIS) ---
 let lastVesselApiFetch = 0;
 async function fetchVesselApiFallback() {
-  // Mock data removed per user request. We only rely on real live stream data.
+  // Real positions without a key: Finland's open AIS, which covers the Baltic.
+  await fillBalticShips(shipsCache);
 }
 
 /* ── Response snapshot cache ──────────────────────────────────────────────

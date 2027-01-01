@@ -206,6 +206,8 @@ export async function look(camera: VisionCamera, options: { watch?: number; by?:
     const watch = mode === 'watch' ? summariseWatch(samples, seconds, count?.tally) : undefined;
     const current = looks.get(id);
     set(id, { ...base, status: 'done', frame: current?.frame, analysis: last, reveal: current?.reveal, ...(watch ? { watch: { seconds, elapsed: seconds, summary: watch, count } } : {}) });
+    // The Ops Center keeps the counts, so a camera's day can be read back.
+    void fetch('/api/ops/counts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ camera: id, counts: last.counts }) }).catch(() => {});
     return { camera: id, analysis: last, watch, text: describeFrame(last) };
   } catch (err) {
     if (signal.aborted) throw new Error('The look was stopped');

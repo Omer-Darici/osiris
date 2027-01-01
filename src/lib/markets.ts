@@ -134,7 +134,7 @@ export type FunctionCode = (typeof FUNCTIONS)[number]['code'];
  */
 export const WEI_REGIONS: ReadonlyArray<{ label: string; symbols: readonly string[] }> = [
   { label: 'AMERICAS', symbols: ['ES=F', 'NQ=F'] },
-  { label: 'EMEA', symbols: ['^GDAXI', '^FTSE', '^STOXX50E'] },
+  { label: 'EMEA', symbols: ['^GDAXI', '^FTSE', '^STOXX50E', 'XU100.IS', 'XU030.IS'] },
   { label: 'ASIA / PACIFIC', symbols: ['^N225', '^HSI'] },
   { label: 'RATES · VOLATILITY · DOLLAR', symbols: ['^TNX', '^VIX', 'DX-Y.NYB'] },
 ];

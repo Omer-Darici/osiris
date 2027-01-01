@@ -12,5 +12,7 @@ export default defineConfig({
     include: ['src/**/*.test.ts', 'intel/*.test.ts'],
     // Live-network integration tests are opt-in via RUN_LIVE_TESTS=1
     testTimeout: 30000,
+    // Tests never reach for live ships.
+    env: { OPS_BALTIC_AIS: 'off' },
   },
 });
