@@ -5,10 +5,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Item, Rule, Track } from './types';
 import { cell, parseCsv, toCsv, toKml } from './files';
 import { denied } from './server/access';
-import { matchRule } from './server/alarms';
+import { evaluate, matchRule } from './server/alarms';
 import { brier, clusterNews, correlate, darkShips, isLoitering, unusual } from './server/analytics';
 import { cleanRule, handle } from './server/api';
-import { db, openDb, records, saveEvents, eventsBetween, saveNews, saveSnapshot, searchNews, snapshotAt, trackHistory, useDb } from './server/db';
+import { alarms, db, openDb, saveRule, records, saveEvents, eventsBetween, saveNews, saveSnapshot, searchNews, snapshotAt, trackHistory, useDb } from './server/db';
 import { isQuiet } from './server/notify';
 import { csvRows, domainChanges, parseIocs } from './server/osint';
 import { checkPlugin, mapPlugin } from './server/plugins';
@@ -129,6 +129,15 @@ describe('record', () => {
     saveEvents([item({ mag: 5 })], now); expect(eventsBetween(now - 1000, now + 1000)).toHaveLength(1);
     saveSnapshot('aircraft', [track({})], now); expect(snapshotAt('aircraft', now)?.tracks[0].label).toBe('THY1'); expect(trackHistory('aircraft', 'abc123', now - 1000, now + 1000)).toHaveLength(1);
     saveNews([{ id: 'n', ts: now, title: 'İzmir limanında yangın', body: '', source: 'AA', url: 'https://a.example' }]); expect(searchNews('liman')).toHaveLength(1); expect(searchNews('"); DROP')).toHaveLength(0);
+  });
+  it('raises an alarm once, keeps quiet for the same quake, and obeys a switched-off rule', async () => {
+    const id = saveRule({ name: 'M4', kind: 'quake', enabled: true, cooldownMin: 60, channels: [], params: { minMag: 4 } }); const q = { items: [item({ mag: 5, title: 'M5.0 deneme' })] };
+    await evaluate(q, now); await evaluate(q, now + 1000); expect(alarms().map(x => x.title)).toEqual(['M5.0 deneme']);
+    saveRule({ id, name: 'M4', kind: 'quake', enabled: false, cooldownMin: 60, channels: [], params: { minMag: 4 } }); await evaluate({ items: [item({ id: 'yeni', mag: 6 })] }, now + 2 * 3_600_000); expect(alarms()).toHaveLength(1);
+  });
+  it('raises an alarm when an aircraft enters a zone between two looks', async () => {
+    saveRule({ name: 'bölge', kind: 'zone', enabled: true, cooldownMin: 1, channels: [], params: { target: 'aircraft', lat: 39, lng: 35, radiusKm: 100 } });
+    await evaluate({ tracks: [track({ id: 'uzak01', lat: 10 })] }, now); expect(alarms()).toHaveLength(0); await evaluate({ tracks: [track({ id: 'uzak01' })] }, now + 300_000); expect(alarms()).toHaveLength(1);
   });
   it('makes a case over the API and removes its entries with it', async () => {
     vi.stubEnv('OPS_TOKEN', ''); vi.stubEnv('OPS_REMOTE', ''); vi.stubEnv('OPS_COLLECTOR', 'off');
